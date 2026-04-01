@@ -1,0 +1,385 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.app{padding:1rem 0;font-family:var(--font-sans)}
+.hdr{display:flex;align-items:center;gap:12px;margin-bottom:1.25rem;padding-bottom:1rem;border-bottom:0.5px solid var(--color-border-tertiary)}
+.hdr-logo{width:40px;height:40px;border-radius:50%;background:#D3001F;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.hdr-logo svg{width:20px;height:20px;fill:white}
+.hdr-text h1{font-size:16px;font-weight:500;color:var(--color-text-primary)}
+.hdr-text p{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.hubs-label{font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+.hubs-scroll{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin-bottom:1.25rem}
+.hubs-scroll::-webkit-scrollbar{display:none}
+.hub-chip{flex-shrink:0;display:flex;align-items:center;gap:5px;padding:5px 10px;border-radius:20px;border:0.5px solid var(--color-border-tertiary);background:var(--color-background-primary);cursor:pointer;transition:all .15s;font-size:12px;color:var(--color-text-primary);white-space:nowrap}
+.hub-chip:hover{border-color:#D3001F;color:#D3001F}
+.hub-chip.active{background:#D3001F;color:white;border-color:#D3001F}
+.panel{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;margin-bottom:1.25rem;border:0.5px solid var(--color-border-tertiary)}
+.tabs{display:flex;gap:4px;margin-bottom:1rem;background:var(--color-background-primary);border-radius:var(--border-radius-md);padding:4px;border:0.5px solid var(--color-border-tertiary)}
+.tab{flex:1;padding:6px 6px;font-size:11px;font-weight:500;border:none;background:transparent;border-radius:6px;cursor:pointer;color:var(--color-text-secondary);transition:all .15s}
+.tab.active{background:#D3001F;color:white}
+.tab:hover:not(.active){background:var(--color-background-secondary);color:var(--color-text-primary)}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:10px}
+.field label{font-size:11px;color:var(--color-text-secondary);font-weight:500;letter-spacing:.03em;text-transform:uppercase}
+.field select,.field input{width:100%;font-size:13px;color:var(--color-text-primary);background:var(--color-background-primary);border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);padding:7px 9px}
+.field select:focus,.field input:focus{outline:none;border-color:#D3001F;box-shadow:0 0 0 2px rgba(211,0,31,.1)}
+.sbtn{width:100%;padding:9px;background:#D3001F;color:white;border:none;border-radius:var(--border-radius-md);font-size:13px;font-weight:500;cursor:pointer;margin-top:2px;transition:opacity .15s}
+.sbtn:hover{opacity:.88}
+.results{display:flex;flex-direction:column;gap:10px}
+.rcard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem;cursor:pointer;transition:border-color .15s}
+.rcard:hover,.rcard.sel{border-color:#D3001F}
+.rcard-hdr{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.badge{color:white;font-size:13px;font-weight:500;border-radius:6px;padding:4px 9px;min-width:46px;text-align:center;flex-shrink:0}
+.b-emt{background:#D3001F}.b-inter{background:#185FA5}.b-circ{background:#0F6E56}.b-noche{background:#534AB7}.b-airport{background:#854F0B}
+.ri h3{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.ri p{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.tag{font-size:10px;padding:2px 6px;border-radius:4px;font-weight:500;flex-shrink:0}
+.te{background:#fde8e8;color:#991b1b}.ti{background:#B5D4F4;color:#0C447C}.tc{background:#C0DD97;color:#27500A}.tn{background:#EEEDFE;color:#3C3489}.ta{background:#FAEEDA;color:#854F0B}
+.frow2{display:flex;justify-content:space-between;align-items:center;font-size:11px;color:var(--color-text-secondary)}
+.pills{display:flex;gap:5px}
+.pill{padding:2px 7px;border-radius:10px;font-size:10px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary)}
+.stops-wrap{margin-top:10px;border-top:0.5px solid var(--color-border-tertiary);padding-top:10px;display:none}
+.stops-wrap.open{display:block}
+.stops-lbl{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.si{display:flex;align-items:flex-start;gap:8px}
+.sl{display:flex;flex-direction:column;align-items:center;flex-shrink:0;width:14px;margin-top:3px}
+.sd{width:9px;height:9px;border-radius:50%;background:var(--color-background-primary);border:2px solid #D3001F;flex-shrink:0}
+.sd.b{background:#D3001F}.sd.mj{border-color:#185FA5}
+.sc{width:2px;height:20px;background:var(--color-border-secondary)}
+.st{padding-bottom:10px}
+.sn{font-size:12px;color:var(--color-text-primary)}.sn.b{font-weight:500;color:#D3001F}.sn.mj{font-weight:500}
+.stag{font-size:10px;color:var(--color-text-secondary)}
+.scard{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden}
+.shero{padding:1rem 1.25rem;display:flex;align-items:flex-start;gap:12px;cursor:pointer}
+.shero:hover{background:var(--color-background-secondary)}
+.sico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;background:var(--color-background-secondary)}
+.smeta h3{font-size:14px;font-weight:500;color:var(--color-text-primary)}
+.smeta p{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.mbadges{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.mb{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.mb-m{background:#B5D4F4;color:#0C447C}.mb-b{background:#fde8e8;color:#991b1b}.mb-r{background:#C0DD97;color:#27500A}.mb-n{background:#EEEDFE;color:#3C3489}.mb-i{background:#D3D1C7;color:#444441}.mb-a{background:#FAEEDA;color:#854F0B}
+.chev{color:var(--color-text-secondary);font-size:13px;padding-top:2px;transition:transform .2s}
+.chev.open{transform:rotate(180deg)}
+.sdet{display:none;border-top:0.5px solid var(--color-border-tertiary);padding:1rem 1.25rem}
+.sdet.open{display:block}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.db h4{font-size:10px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}
+.blist{display:flex;flex-wrap:wrap;gap:4px}
+.bp{padding:2px 8px;border-radius:10px;font-size:11px;font-weight:500}
+.bp-e{background:#fde8e8;color:#991b1b}.bp-i{background:#B5D4F4;color:#0C447C}.bp-n{background:#EEEDFE;color:#3C3489}
+.adr{font-size:11px;color:var(--color-text-secondary);margin-top:8px;display:flex;gap:5px}
+.hrs{display:flex;justify-content:space-between;font-size:11px;margin-top:6px}
+.hrs span:first-child{color:var(--color-text-secondary)}
+.hrs span:last-child{color:var(--color-text-primary);font-weight:500}
+.infobox{margin-top:8px;font-size:11px;color:var(--color-text-secondary);line-height:1.6;padding:7px 9px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:7px;margin-top:8px}
+.tc-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:7px 9px;border:0.5px solid var(--color-border-tertiary)}
+.tc-card h5{font-size:11px;font-weight:500;color:var(--color-text-primary);margin-bottom:3px}
+.tc-card p{font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.no-res{background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:1.25rem;text-align:center;color:var(--color-text-secondary);font-size:13px}
+.sec-title{font-size:13px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px}
+.conn-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:1rem 1.25rem}
+.conn-hdr{display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.conn-arrow{font-size:13px;color:var(--color-text-secondary)}
+.conn-info h3{font-size:13px;font-weight:500;color:var(--color-text-primary)}
+.conn-info p{font-size:11px;color:var(--color-text-secondary);margin-top:2px}
+.change-0{background:#EAF3DE;color:#3B6D11;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
+.change-1{background:#FAEEDA;color:#854F0B;padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500}
+@media(max-width:480px){.frow,.dgrid,.frow2{grid-template-columns:1fr}}
+</style>
+
+<div class="app">
+<div class="hdr">
+  <div class="hdr-logo"><svg viewBox="0 0 24 24"><path d="M4 16c0 .88.39 1.67 1 2.22V20c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h8v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1.78A2.99 2.99 0 0 0 20 16V6c0-3.5-3.58-4-8-4S4 2.5 4 6v10zm3.5 1c-.83 0-1.5-.67-1.5-1.5S6.67 14 7.5 14s1.5.67 1.5 1.5S8.33 17 7.5 17zm9 0c-.83 0-1.5-.67-1.5-1.5S15.67 14 16.5 14s1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM18 11H6V6h12v5z"/></svg></div>
+  <div class="hdr-text"><h1>Madrid Bus Finder</h1><p>EMT · Interurbanos · All corridors · CRTM</p></div>
+</div>
+
+<div class="hubs-label">Major stations</div>
+<div class="hubs-scroll" id="hubs-scroll"></div>
+
+<div class="panel">
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('route')">From → To</button>
+    <button class="tab" onclick="switchTab('line')">By line</button>
+    <button class="tab" onclick="switchTab('stop')">By stop</button>
+    <button class="tab" onclick="switchTab('area')">By area</button>
+  </div>
+
+  <div id="pane-route">
+    <div class="frow">
+      <div class="field"><label>From</label><select id="from-stop"><option value="">Select origin…</option></select></div>
+      <div class="field"><label>To</label><select id="to-stop"><option value="">Select destination…</option></select></div>
+    </div>
+    <button class="sbtn" onclick="searchByRoute()">Find buses</button>
+  </div>
+
+  <div id="pane-line" style="display:none">
+    <div class="frow">
+      <div class="field"><label>Bus type</label>
+        <select id="bus-type" onchange="updateLineOptions()">
+          <option value="">All types</option>
+          <option value="emt">EMT (Urban)</option>
+          <option value="interurban">Interurbano</option>
+          <option value="noche">Noche</option>
+          <option value="circular">Circular</option>
+          <option value="airport">Airport</option>
+        </select>
+      </div>
+      <div class="field"><label>Line</label><select id="line-num"><option value="">Select line…</option></select></div>
+    </div>
+    <button class="sbtn" onclick="searchByLine()">Show route</button>
+  </div>
+
+  <div id="pane-stop" style="display:none">
+    <div class="field"><label>Stop / area name</label><input id="stop-query" type="text" placeholder="e.g. Alcorcón, Sol, Getafe, Pozuelo…"/></div>
+    <button class="sbtn" onclick="searchByStop()">Search</button>
+  </div>
+
+  <div id="pane-area" style="display:none">
+    <div class="field"><label>Filter by area / municipality</label>
+      <select id="area-sel">
+        <option value="">Choose area…</option>
+        <option value="alcorcon">Alcorcón</option>
+        <option value="mostoles">Móstoles</option>
+        <option value="leganes">Leganés</option>
+        <option value="getafe">Getafe</option>
+        <option value="fuenlabrada">Fuenlabrada</option>
+        <option value="parla">Parla</option>
+        <option value="pozuelo">Pozuelo de Alarcón</option>
+        <option value="majadahonda">Majadahonda</option>
+        <option value="lasrozas">Las Rozas</option>
+        <option value="alcobendas">Alcobendas</option>
+        <option value="sanse">San Sebastián de los Reyes</option>
+        <option value="alcala">Alcalá de Henares</option>
+        <option value="torrejon">Torrejón de Ardoz</option>
+        <option value="coslada">Coslada</option>
+        <option value="colmenar">Colmenar Viejo</option>
+        <option value="galapagar">Galapagar</option>
+        <option value="escorial">El Escorial</option>
+        <option value="navalcarnero">Navalcarnero</option>
+        <option value="villaverde">Villaverde</option>
+        <option value="carabanchel">Carabanchel</option>
+        <option value="vallecas">Vallecas</option>
+        <option value="barajas_area">Barajas</option>
+      </select>
+    </div>
+    <button class="sbtn" onclick="searchByArea()">Show all buses</button>
+  </div>
+</div>
+
+<div id="results-area"></div>
+</div>
+
+<script>
+const STATIONS = [
+  {id:'sol',name:'Puerta del Sol',icon:'☀️',desc:'Central hub — km 0',address:'Puerta del Sol, 28013 Madrid',hours:'24h',modes:['metro','bus','noche'],modeLabels:['Metro L1·L2·L3','EMT Buses','Night Buses'],modeClasses:['mb-m','mb-b','mb-n'],emt:['3','5','15','17','23','26','50','51','52','53','65','150'],interurban:[],noche:['N1','N2','N3','N4','N5','N6','N7','N8','N9','N10','N11','N12','N13','N14','N15','N16','N17','N18','N19','N20','N21','N22','N23','N24','N25','N26'],note:'All 26 night bus lines depart from Sol.'},
+  {id:'atocha',name:'Atocha',icon:'🚂',desc:'Main rail hub — AVE & Cercanías',address:'Glorieta Emperador Carlos V, 28045',hours:'04:30–01:30',modes:['renfe','metro','bus'],modeLabels:['AVE/Cercanías','Metro L1','EMT Buses'],modeClasses:['mb-r','mb-m','mb-b'],emt:['10','14','19','27','32','34','36','45','54','57','102','110','141'],interurban:['420','421','422','423','424','431','432','433'],noche:[],note:'Connects high-speed rail, Cercanías and Metro L1. Hub for routes to Andalucía, Valencia, Extremadura.'},
+  {id:'chamartin',name:'Chamartín',icon:'🏢',desc:'Northern rail terminal',address:'Agustín de Foxá s/n, 28036',hours:'05:00–01:00',modes:['renfe','metro','bus'],modeLabels:['AVE/Largo Recorrido','Metro L1·L10','EMT Buses'],modeClasses:['mb-r','mb-m','mb-b'],emt:['5','7','14','16','40','43','51','64','70','80','101','126','150'],interurban:['713','714','715','716','717','724','726'],noche:['N3','N21'],note:'Gateway to Bilbao, Barcelona, France. Cercanías C1-C2-C3-C4-C7-C8-C10.'},
+  {id:'mendez',name:'Méndez Álvaro',icon:'🚌',desc:"Spain's largest intercity bus station",address:'C. Méndez Álvaro 83, 28045',hours:'05:00–01:00',modes:['bus','metro','intercamb'],modeLabels:['Intercity Buses','Metro L6','Interurbanos'],modeClasses:['mb-b','mb-m','mb-i'],emt:['10','18','23','27','45','52','54','148'],interurban:['417','418','419','420','421','422','423','424','430','431','432','433','434','435','440','441','460','506','541'],noche:[],note:'Largest bus station in Spain. International routes to Portugal, France, Morocco.'},
+  {id:'principe',name:'Príncipe Pío',icon:'🏛️',desc:'Western intercambiador',address:'Paseo de la Florida 2, 28008',hours:'05:00–01:30',modes:['renfe','metro','bus','intercamb'],modeLabels:['Cercanías C-7','Metro L6·L10·R','EMT','Intercambiador'],modeClasses:['mb-r','mb-m','mb-b','mb-i'],emt:['25','33','39','41','46','50','65','75'],interurban:['501','502','503','504','505','506','507','514','515','516','517','518','520','524','528','535','561','562','565'],noche:['N1','N18'],note:'Main hub for Alcorcón, Móstoles, Leganés, and western suburbs.'},
+  {id:'moncloa',name:'Moncloa',icon:'🎓',desc:'University & Sierra bus terminal',address:'Av. Seneca 2, 28040',hours:'05:00–01:30',modes:['metro','bus','intercamb'],modeLabels:['Metro L3·L6','Interurbanos','EMT'],modeClasses:['mb-m','mb-i','mb-b'],emt:['16','44','46','61','62','82','83','84','F'],interurban:['601','602','603','604','605','606','607','610','611','612','614','620','621','622','623','624','625','626','627','628','629','630','631','632','640','641','642','645','648','650','651','652','655','656','658','659','660','662','664','665','668','670','671','672','673','674','675'],noche:['N18'],note:'Largest hub by line count. Routes to Pozuelo, Las Rozas, El Escorial, Guadarrama.'},
+  {id:'plaza_castilla',name:'Plaza de Castilla',icon:'⚓',desc:'Northern hub — buses to northern Spain',address:'Plaza de Castilla s/n, 28046',hours:'05:00–01:30',modes:['metro','bus','intercamb'],modeLabels:['Metro L1·L9·L10','Interurbanos','EMT'],modeClasses:['mb-m','mb-i','mb-b'],emt:['27','42','67','70','124','129','134','137','138','174'],interurban:['701','702','703','704','705','706','707','708','709','710','711','712','713','714','715','716','717','720','721','722','723','724','725','726','727','728','730','731','735','736','737','740','741','742','743'],noche:['N21','N22','N23'],note:'Routes to Alcobendas, Colmenar Viejo, San Sebastián de los Reyes, and northern Spain.'},
+  {id:'avda_america',name:'Av. de América',icon:'🌐',desc:'Northeast hub & Airport Express',address:'Av. de América 9, 28002',hours:'05:30–01:00',modes:['metro','bus','intercamb'],modeLabels:['Metro L4·L6·L7·L9','Airport Express 203','Interurbanos'],modeClasses:['mb-m','mb-a','mb-i'],emt:['29','43','70','72','73','106','114','115'],interurban:['200','201','202','203','204','205','206','207','208','209','210','211','212','213','214','220','221','222','223','224','225','226','228','229','230'],noche:['N3','N20','N23'],note:'Airport Express 203 to Barajas. Routes to Alcalá, Torrejón, Guadalajara corridor.'},
+  {id:'legazpi',name:'Legazpi',icon:'🔄',desc:'South Madrid interchange',address:'Plaza de Legazpi, 28045',hours:'05:30–01:00',modes:['metro','bus'],modeLabels:['Metro L3·L6','EMT Buses','Interurbanos'],modeClasses:['mb-m','mb-b','mb-i'],emt:['1','3','6','23','36','55','59','76','85','86','116','118'],interurban:['506','541'],noche:['N5','N26'],note:'Key south node linking Arganzuela to Leganés and Getafe.'},
+  {id:'puerta_sur',name:'Puerta del Sur',icon:'🌀',desc:'Southwest terminus — Metro L10 end',address:'Av. de la Hispanidad s/n, Alcorcón',hours:'05:30–00:30',modes:['metro','bus','intercamb'],modeLabels:['Metro L10','Interurbanos','Park & Ride'],modeClasses:['mb-m','mb-i','mb-i'],emt:[],interurban:['460','461','462','463','464','465','466','467','468','469','470','471','472','501','502','503','504','505','506','507','514','515','516','517','518','520','524','528'],noche:[],note:'End of Metro L10. Main interchange for the entire western corridor.'},
+  {id:'plaza_eliptica',name:'Plaza Elíptica',icon:'🔵',desc:'South interchange — Metro L6·L11',address:'Plaza Elíptica s/n, 28026',hours:'05:30–01:00',modes:['metro','bus','intercamb'],modeLabels:['Metro L6·L11','Interurbanos','EMT'],modeClasses:['mb-m','mb-i','mb-b'],emt:['3','18','60','79','106','116','118','155'],interurban:['481','482','483','484','485','486','487','488','489','490','491','492','493','494','495','496','497','498','499'],noche:['N5','N6','N26'],note:'Major south hub for Getafe, Leganés, Fuenlabrada, Parla, Pinto.'},
+  {id:'barajas',name:'Adolfo Suárez-Barajas',icon:'✈️',desc:'International airport — 4 terminals',address:'Av. Capital de España, 28042',hours:'24h',modes:['metro','bus','renfe'],modeLabels:['Metro L8','Airport Express 203','Cercanías C-1'],modeClasses:['mb-m','mb-a','mb-r'],emt:['827'],interurban:['200','203','204','822','823','824','825','826','827','828'],noche:['N20'],note:'Metro L8 serves T2 and T4. Express 203 runs 24h to Atocha via Av. de América.',terminals:[{name:'T1',info:'Non-Schengen. Metro L8.'},{name:'T2',info:'Schengen & domestic. Metro L8.'},{name:'T3',info:'Domestic. Connected to T2.'},{name:'T4/T4S',info:'Iberia hub. Metro L8, Cercanías C-1.'}]}
+];
+
+const ROUTES = [
+  {id:'r1',num:'501',type:'interurban',name:'Alcorcón ↔ Príncipe Pío',zones:'B1,A',freq:'12–18 min',op:'CRTM Interurbanos',stops:['Alcorcón Central','Av. Constitución','Las Torres','Alcorcón Sur','Puerta del Sur','Príncipe Pío'],areas:['alcorcon']},
+  {id:'r2',num:'502',type:'interurban',name:'Alcorcón ↔ Príncipe Pío (via Leganés)',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Alcorcón Central','Ctra. Leganés','Parque Empresarial','Legazpi','Príncipe Pío'],areas:['alcorcon','leganes']},
+  {id:'r3',num:'503',type:'interurban',name:'Alcorcón ↔ Cuatro Vientos',zones:'B1,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Alcorcón Central','Valderrubio','Los Castillos','Cuatro Vientos'],areas:['alcorcon']},
+  {id:'r4',num:'506',type:'interurban',name:'Alcorcón ↔ Méndez Álvaro',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Alcorcón Central','Alcorcón Hospital','Polígono Industrial','El Bulevar','Legazpi','Méndez Álvaro'],areas:['alcorcon']},
+  {id:'r5',num:'507',type:'interurban',name:'Alcorcón ↔ Aluche',zones:'B1,A',freq:'18–25 min',op:'CRTM Interurbanos',stops:['Alcorcón Central','Alcorcón Sur','Pradillo','Aluche'],areas:['alcorcon']},
+  {id:'r6',num:'460',type:'interurban',name:'Móstoles ↔ Puerta del Sur',zones:'B1',freq:'10–15 min',op:'CRTM Interurbanos',stops:['Móstoles El Soto','Móstoles Norte','Parque Europa','Alcorcón Sur','Puerta del Sur'],areas:['mostoles','alcorcon']},
+  {id:'r7',num:'461',type:'interurban',name:'Móstoles ↔ Príncipe Pío',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Móstoles El Soto','Móstoles Centro','Alcorcón Sur','Puerta del Sur','Príncipe Pío'],areas:['mostoles']},
+  {id:'r8',num:'462',type:'interurban',name:'Navalcarnero ↔ Puerta del Sur',zones:'B2,B1',freq:'30–40 min',op:'CRTM Interurbanos',stops:['Navalcarnero','Sevilla la Nueva','Brunete','Alcorcón Sur','Puerta del Sur'],areas:['navalcarnero','mostoles']},
+  {id:'r9',num:'481',type:'interurban',name:'Leganés ↔ Plaza Elíptica',zones:'B1,A',freq:'12–18 min',op:'CRTM Interurbanos',stops:['Leganés Centro','Leganés Hospital','Pradillo','Carabanchel Alto','Plaza Elíptica'],areas:['leganes']},
+  {id:'r10',num:'482',type:'interurban',name:'Fuenlabrada ↔ Plaza Elíptica',zones:'B2,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Fuenlabrada Centro','Fuenlabrada Norte','Parque Europa','Leganés Sur','Plaza Elíptica'],areas:['fuenlabrada','leganes']},
+  {id:'r11',num:'483',type:'interurban',name:'Leganés ↔ Puerta del Sur',zones:'B1',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Leganés Centro','Leganés Hospital','El Carrascal','Puerta del Sur'],areas:['leganes']},
+  {id:'r12',num:'484',type:'interurban',name:'Leganés ↔ Méndez Álvaro',zones:'B1,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Leganés Centro','URJC Leganés','Polígono Industrial','Legazpi','Méndez Álvaro'],areas:['leganes']},
+  {id:'r13',num:'490',type:'interurban',name:'Parla ↔ Plaza Elíptica',zones:'B2,A',freq:'15–25 min',op:'CRTM Interurbanos',stops:['Parla Centro','Parla Norte','Pinto','Valdemoro','Plaza Elíptica'],areas:['parla']},
+  {id:'r14',num:'491',type:'interurban',name:'Parla ↔ Legazpi',zones:'B2,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Parla Centro','Fuenlabrada Sur','Leganés Sur','Legazpi'],areas:['parla','fuenlabrada','leganes']},
+  {id:'r15',num:'541',type:'interurban',name:'Getafe ↔ Legazpi',zones:'B2,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Getafe Centro','Getafe Norte','El Casar','Villaverde Alto','Villaverde Bajo','Legazpi'],areas:['getafe','villaverde']},
+  {id:'r16',num:'542',type:'interurban',name:'Getafe ↔ Méndez Álvaro',zones:'B2,A',freq:'20–25 min',op:'CRTM Interurbanos',stops:['Getafe Centro','Getafe Sector 3','Perales del Río','Vallecas','Méndez Álvaro'],areas:['getafe']},
+  {id:'r17',num:'543',type:'interurban',name:'Getafe ↔ Plaza Elíptica',zones:'B2,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Getafe Centro','Getafe Industrial','Leganés Norte','Plaza Elíptica'],areas:['getafe','leganes']},
+  {id:'r18',num:'601',type:'interurban',name:'Pozuelo ↔ Moncloa',zones:'B1,A',freq:'10–15 min',op:'CRTM Interurbanos',stops:['Pozuelo de Alarcón','Pozuelo Hospital','Las Rozas Sur','Aravaca','Moncloa'],areas:['pozuelo','lasrozas']},
+  {id:'r19',num:'602',type:'interurban',name:'Pozuelo (Ciudad Financiera) ↔ Moncloa',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Ciudad Financiera','Boadilla del Monte','Pozuelo Norte','Moncloa'],areas:['pozuelo']},
+  {id:'r20',num:'603',type:'interurban',name:'Majadahonda ↔ Moncloa',zones:'B1,A',freq:'12–18 min',op:'CRTM Interurbanos',stops:['Majadahonda Centro','Majadahonda Hospital','Las Rozas','Aravaca','Moncloa'],areas:['majadahonda','lasrozas']},
+  {id:'r21',num:'625',type:'interurban',name:'Las Rozas ↔ Moncloa',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Las Rozas Centro','Las Rozas Village','Aravaca','Moncloa'],areas:['lasrozas']},
+  {id:'r22',num:'626',type:'interurban',name:'Galapagar ↔ Moncloa',zones:'B2,A',freq:'25–35 min',op:'CRTM Interurbanos',stops:['Galapagar Centro','El Escorial','Las Rozas','Moncloa'],areas:['galapagar','escorial']},
+  {id:'r23',num:'641',type:'interurban',name:'El Escorial ↔ Moncloa',zones:'B3,A',freq:'30–45 min',op:'CRTM Interurbanos',stops:['El Escorial','San Lorenzo de El Escorial','Guadarrama','Las Rozas','Moncloa'],areas:['escorial']},
+  {id:'r24',num:'650',type:'interurban',name:'Collado Villalba ↔ Moncloa',zones:'B3,A',freq:'30 min',op:'CRTM Interurbanos',stops:['Collado Villalba','Galapagar','Las Rozas','Majadahonda','Moncloa'],areas:['galapagar','majadahonda','lasrozas']},
+  {id:'r25',num:'701',type:'interurban',name:'Alcobendas ↔ Plaza de Castilla',zones:'B1,A',freq:'8–12 min',op:'CRTM Interurbanos',stops:['Alcobendas Centro','Alcobendas La Garena','La Moraleja','Plaza de Castilla'],areas:['alcobendas']},
+  {id:'r26',num:'702',type:'interurban',name:'San Sebastián de los Reyes ↔ Plaza de Castilla',zones:'B1,A',freq:'10–15 min',op:'CRTM Interurbanos',stops:['San Sebastián de los Reyes','Alcobendas Norte','La Moraleja','Plaza de Castilla'],areas:['sanse','alcobendas']},
+  {id:'r27',num:'710',type:'interurban',name:'Colmenar Viejo ↔ Plaza de Castilla',zones:'B2,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Colmenar Viejo','Tres Cantos','Alcobendas','Plaza de Castilla'],areas:['colmenar','alcobendas']},
+  {id:'r28',num:'716',type:'interurban',name:'Alcobendas ↔ Chamartín',zones:'B1,A',freq:'12–18 min',op:'CRTM Interurbanos',stops:['Alcobendas Centro','La Moraleja','Chamartín'],areas:['alcobendas']},
+  {id:'r29',num:'203',type:'airport',name:'Airport Express ↔ Atocha (24h)',zones:'A',freq:'15–20 min',op:'EMT Airport Express',stops:['Aeropuerto T1-T2-T3','Aeropuerto T4','Canillas','Av. de América','Atocha'],areas:['barajas_area']},
+  {id:'r30',num:'200',type:'airport',name:'Barajas ↔ Av. de América',zones:'A,B',freq:'20–25 min',op:'CRTM Interurbanos',stops:['Aeropuerto T4','Aeropuerto T1-T2-T3','San Fernando','Coslada','Av. de América'],areas:['barajas_area','coslada']},
+  {id:'r31',num:'204',type:'airport',name:'Torrejón ↔ Av. de América',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Torrejón de Ardoz','Coslada Norte','San Fernando','Av. de América'],areas:['torrejon','coslada']},
+  {id:'r32',num:'220',type:'interurban',name:'Alcalá de Henares ↔ Av. de América',zones:'B3,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Alcalá de Henares','Meco','Torrejón de Ardoz','San Fernando','Av. de América'],areas:['alcala','torrejon','coslada']},
+  {id:'r33',num:'N20',type:'noche',name:'Sol ↔ Barajas Airport (Noche)',zones:'A,B',freq:'35 min',op:'EMT Noche',stops:['Sol','Cibeles','Colón','Av. de América','Canillejas','Aeropuerto T1-T2-T3','Aeropuerto T4'],areas:['barajas_area']},
+  {id:'r34',num:'N5',type:'noche',name:'Sol ↔ Carabanchel (Noche)',zones:'A',freq:'30 min',op:'EMT Noche',stops:['Sol','Tirso de Molina','Legazpi','Plaza Elíptica','Carabanchel','Pradillo'],areas:['carabanchel']},
+  {id:'r35',num:'N1',type:'noche',name:'Sol ↔ Aravaca (Noche)',zones:'A',freq:'30 min',op:'EMT Noche',stops:['Sol','Cibeles','Ópera','Príncipe Pío','Pozuelo','Aravaca'],areas:['pozuelo']},
+  {id:'r36',num:'N21',type:'noche',name:'Sol ↔ Chamartín (Noche)',zones:'A',freq:'30 min',op:'EMT Noche',stops:['Sol','Colón','Castellana','Chamartín'],areas:[]},
+  {id:'r37',num:'1',type:'emt',name:'Pinar de Chamartín ↔ Valdecarros',zones:'A',freq:'5–8 min',op:'EMT',stops:['Pinar de Chamartín','Mar de Cristal','Arturo Soria','Ciudad Lineal','Pueblo Nuevo','Ventas','Goya','Retiro','Atocha','Embajadores','Legazpi','Vista Alegre','Carabanchel','Valdecarros'],areas:['carabanchel','vallecas']},
+  {id:'r38',num:'3',type:'emt',name:'Villaverde Alto ↔ Moncloa',zones:'A',freq:'6–10 min',op:'EMT',stops:['Villaverde Alto','Legazpi','Lavapiés','Tirso de Molina','Sol','Callao','Argüelles','Moncloa'],areas:['villaverde']},
+  {id:'r39',num:'10',type:'emt',name:'Hospital La Paz ↔ Puerta del Sur',zones:'A,B1',freq:'8–12 min',op:'EMT',stops:['Hospital La Paz','Begoña','Gregorio Marañón','Alonso Martínez','Tribunal','Noviciado','Plaza de España','Príncipe Pío','Batán','Casa de Campo','Campamento','Puerta del Sur'],areas:['alcorcon']},
+  {id:'r40',num:'14',type:'emt',name:'Atocha ↔ Chamartín',zones:'A',freq:'8–12 min',op:'EMT',stops:['Atocha','Retiro','Velázquez','Serrano','Colón','Alonso Martínez','Chamartín'],areas:[]},
+  {id:'r41',num:'27',type:'emt',name:'Méndez Álvaro ↔ Plaza de Castilla',zones:'A',freq:'8–12 min',op:'EMT',stops:['Méndez Álvaro','Atocha','Cibeles','Colón','Castellana','Lima','Plaza de Castilla'],areas:[]},
+  {id:'r42',num:'6',type:'circular',name:'Metro L6 Bus Circular',zones:'A',freq:'5–7 min',op:'EMT Circular',stops:['Cuatro Caminos','Guzmán el Bueno','Argüelles','Príncipe Pío','Puerta de Toledo','Legazpi','Plaza Elíptica','Méndez Álvaro','Atocha','Retiro','Goya','Diego de León','Prosperidad','Concha Espina','Colombia','Cuatro Caminos'],areas:[]},
+  {id:'r43',num:'711',type:'interurban',name:'Tres Cantos ↔ Plaza de Castilla',zones:'B1,A',freq:'15–20 min',op:'CRTM Interurbanos',stops:['Tres Cantos Centro','Tres Cantos Sur','Alcobendas','Plaza de Castilla'],areas:['colmenar','alcobendas']},
+  {id:'r44',num:'605',type:'interurban',name:'Boadilla del Monte ↔ Moncloa',zones:'B1,A',freq:'15–25 min',op:'CRTM Interurbanos',stops:['Boadilla del Monte','Ciudad Universitaria Boadilla','Pozuelo','Moncloa'],areas:['pozuelo']},
+  {id:'r45',num:'514',type:'interurban',name:'Fuenlabrada ↔ Príncipe Pío',zones:'B2,A',freq:'20–30 min',op:'CRTM Interurbanos',stops:['Fuenlabrada Centro','Leganés','Alcorcón','Puerta del Sur','Príncipe Pío'],areas:['fuenlabrada','leganes','alcorcon']},
+  {id:'r46',num:'485',type:'interurban',name:'Pinto ↔ Plaza Elíptica',zones:'B2,A',freq:'25–35 min',op:'CRTM Interurbanos',stops:['Pinto','Valdemoro','Parla','Getafe Sur','Plaza Elíptica'],areas:['parla','getafe']},
+  {id:'r47',num:'488',type:'interurban',name:'Fuenlabrada ↔ Legazpi',zones:'B2,A',freq:'20–25 min',op:'CRTM Interurbanos',stops:['Fuenlabrada Centro','Fuenlabrada Hospital','Leganés Norte','Legazpi'],areas:['fuenlabrada','leganes']},
+  {id:'r48',num:'C1',type:'circular',name:'Madrid Centro Circular',zones:'A',freq:'10–15 min',op:'EMT Circular',stops:['Sol','Cibeles','Colón','Alonso Martínez','Quevedo','Argüelles','Ópera','Tirso de Molina','Sol'],areas:[]},
+  {id:'r49',num:'822',type:'airport',name:'Alcalá ↔ Barajas T4',zones:'B,A',freq:'30 min',op:'CRTM Airport',stops:['Alcalá de Henares','Torrejón de Ardoz','Coslada','Aeropuerto T1-T2-T3','Aeropuerto T4'],areas:['barajas_area','alcala','torrejon','coslada']},
+  {id:'r50',num:'827',type:'airport',name:'Barajas Shuttle (T1-T4)',zones:'A',freq:'10–15 min',op:'EMT Airport',stops:['Aeropuerto T1-T2-T3','Aeropuerto T3','Aeropuerto T4'],areas:['barajas_area']},
+];
+
+const MAJOR_NODE_NAMES = new Set(STATIONS.map(s=>s.name));
+const ALL_STOP_NAMES = [...new Set(ROUTES.flatMap(r=>r.stops))].sort();
+
+function isMajorStop(s){ return STATIONS.some(st=>st.name===s||s.toLowerCase().includes(st.name.toLowerCase().split(' ')[0])); }
+
+function typeClass(t){ return {emt:'b-emt',interurban:'b-inter',circular:'b-circ',noche:'b-noche',airport:'b-airport'}[t]||'b-emt'; }
+function tagClass(t){ return {emt:'te',interurban:'ti',circular:'tc',noche:'tn',airport:'ta'}[t]||'te'; }
+function typeLabel(t){ return {emt:'EMT Urban',interurban:'Interurbano',circular:'Circular',noche:'Noche',airport:'Airport'}[t]||'Bus'; }
+
+function buildHubs(){
+  const c=document.getElementById('hubs-scroll');
+  STATIONS.forEach(st=>{
+    const b=document.createElement('button'); b.className='hub-chip'; b.id='hub-'+st.id;
+    b.innerHTML=`<span style="font-size:13px">${st.icon}</span>${st.name}`;
+    b.onclick=()=>showStation(st.id); c.appendChild(b);
+  });
+}
+
+function showStation(id){
+  document.querySelectorAll('.hub-chip').forEach(c=>c.classList.remove('active'));
+  const chip=document.getElementById('hub-'+id); if(chip) chip.classList.add('active');
+  const st=STATIONS.find(s=>s.id===id); if(!st) return;
+  showResults('<div class="sec-title">Station info</div><div class="results">'+renderStCard(st)+'</div>');
+  setTimeout(()=>toggleDet(id),50);
+}
+
+function renderStCard(st){
+  const badges=st.modes.map((m,i)=>`<span class="mb ${st.modeClasses[i]}">${st.modeLabels[i]}</span>`).join('');
+  const emtH=st.emt.length?st.emt.map(b=>`<span class="bp bp-e">${b}</span>`).join(''):'<span style="font-size:11px;color:var(--color-text-secondary)">—</span>';
+  const intH=st.interurban.length?st.interurban.slice(0,18).map(b=>`<span class="bp bp-i">${b}</span>`).join('')+(st.interurban.length>18?` <span style="font-size:10px;color:var(--color-text-secondary)">+${st.interurban.length-18} more</span>`:''): '—';
+  const nocH=st.noche.length?st.noche.map(b=>`<span class="bp bp-n">${b}</span>`).join(''):'—';
+  let terH='';
+  if(st.terminals){ terH='<div style="margin-top:8px"><div class="stops-lbl">Terminal guide</div><div class="tgrid">'; st.terminals.forEach(t=>{ terH+=`<div class="tc-card"><h5>${t.name}</h5><p>${t.info}</p></div>`; }); terH+='</div></div>'; }
+  return `<div class="scard"><div class="shero" onclick="toggleDet('${st.id}')"><div class="sico">${st.icon}</div><div class="smeta" style="flex:1"><h3>${st.name}</h3><p>${st.desc}</p><div class="mbadges">${badges}</div></div><div class="chev" id="chev-${st.id}">▼</div></div><div class="sdet" id="det-${st.id}"><div class="dgrid"><div class="db"><h4>EMT urban buses</h4><div class="blist">${emtH}</div></div><div class="db"><h4>Interurbanos</h4><div class="blist">${intH}</div></div><div class="db" style="grid-column:1/-1"><h4>Night buses</h4><div class="blist">${nocH}</div></div></div>${terH}<div class="adr">📍 ${st.address}</div><div class="hrs"><span>Hours</span><span>${st.hours}</span></div><div class="infobox">${st.note}</div></div></div>`;
+}
+
+function toggleDet(id){
+  const d=document.getElementById('det-'+id),ch=document.getElementById('chev-'+id); if(!d) return;
+  const o=d.classList.contains('open'); d.classList.toggle('open',!o); if(ch) ch.classList.toggle('open',!o);
+}
+
+function renderRouteCard(r, boarding){
+  const tc=typeClass(r.type), tg=tagClass(r.type), tl=typeLabel(r.type);
+  let stopsH='';
+  r.stops.forEach((s,i)=>{
+    const isB=boarding&&boarding.some(b=>s.toLowerCase().includes(b.toLowerCase()));
+    const isMj=isMajorStop(s); const isLast=i===r.stops.length-1;
+    stopsH+=`<div class="si"><div class="sl"><div class="sd${isB?' b':''}${isMj&&!isB?' mj':''}"></div>${!isLast?'<div class="sc"></div>':''}</div><div class="st"><div class="sn${isB?' b':''}${isMj?' mj':''}">${s}${isB?' ← Board here':''}</div>${isMj?`<div class="stag">Major interchange</div>`:''}</div></div>`;
+  });
+  return `<div class="rcard" id="rc-${r.id}" onclick="toggleStops('${r.id}')"><div class="rcard-hdr"><div class="badge ${tc}">${r.num}</div><div class="ri" style="flex:1;min-width:0"><h3 style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${r.name}</h3><p>${r.op}</p></div><span class="tag ${tg}">${tl}</span></div><div class="frow2"><div class="pills"><span class="pill">Zone ${r.zones}</span><span class="pill">Every ${r.freq}</span></div><span style="font-size:10px">${r.stops.length} stops · tap</span></div><div class="stops-wrap" id="sw-${r.id}"><div class="stops-lbl">Route stops</div><div>${stopsH}</div></div></div>`;
+}
+
+function toggleStops(id){
+  const el=document.getElementById('sw-'+id),card=document.getElementById('rc-'+id); if(!el) return;
+  const o=el.classList.contains('open');
+  document.querySelectorAll('.stops-wrap.open').forEach(e=>e.classList.remove('open'));
+  document.querySelectorAll('.rcard.sel').forEach(c=>c.classList.remove('sel'));
+  if(!o){el.classList.add('open');card.classList.add('sel');}
+}
+
+function switchTab(t){
+  ['route','line','stop','area'].forEach(p=>{ document.getElementById('pane-'+p).style.display=p===t?'block':'none'; });
+  document.querySelectorAll('.tab').forEach((el,i)=>{ el.classList.toggle('active',['route','line','stop','area'][i]===t); });
+  showResults('');
+  document.querySelectorAll('.hub-chip').forEach(c=>c.classList.remove('active'));
+}
+
+function updateLineOptions(){
+  const type=document.getElementById('bus-type').value, sel=document.getElementById('line-num');
+  sel.innerHTML='<option value="">Select line…</option>';
+  ROUTES.filter(r=>!type||r.type===type).forEach(r=>{ const o=document.createElement('option'); o.value=r.id; o.textContent=`Line ${r.num} — ${r.name}`; sel.appendChild(o); });
+}
+
+function populateRouteDropdowns(){
+  ['from-stop','to-stop'].forEach(id=>{
+    const sel=document.getElementById(id);
+    sel.innerHTML='<option value="">Select stop…</option>';
+    ALL_STOP_NAMES.forEach(s=>{ const o=document.createElement('option'); o.value=s; o.textContent=s; sel.appendChild(o); });
+  });
+}
+
+function searchByRoute(){
+  const from=document.getElementById('from-stop').value, to=document.getElementById('to-stop').value;
+  if(!from||!to){showResults('<div class="no-res">Select both origin and destination</div>');return;}
+  if(from===to){showResults('<div class="no-res">Origin and destination must differ</div>');return;}
+  const direct=ROUTES.filter(r=>r.stops.includes(from)&&r.stops.includes(to));
+  let html='';
+  if(direct.length){
+    html+='<div class="sec-title">Direct buses: '+from+' → '+to+'</div><div class="results">';
+    direct.forEach(r=>{ html+=renderRouteCard(r,[from]); }); html+='</div>';
+  }
+  const fromR=ROUTES.filter(r=>r.stops.includes(from));
+  const toR=ROUTES.filter(r=>r.stops.includes(to));
+  const transfers=[]; const seen=new Set();
+  fromR.forEach(fr=>{ toR.forEach(tr=>{ const shared=fr.stops.find(s=>tr.stops.includes(s)); if(shared&&fr.id!==tr.id){ const k=fr.id+'|'+tr.id; if(!seen.has(k)){seen.add(k);transfers.push({r1:fr,r2:tr,via:shared});} } }); });
+  if(transfers.length){
+    html+='<div class="sec-title" style="margin-top:'+(direct.length?'1rem':'0')+'">Connections with 1 change</div><div class="results">';
+    transfers.slice(0,4).forEach(t=>{
+      html+=`<div class="conn-card"><div class="conn-hdr"><div class="badge ${typeClass(t.r1.type)}">${t.r1.num}</div><span class="conn-arrow">→</span><div class="badge ${typeClass(t.r2.type)}">${t.r2.num}</div><div class="conn-info" style="flex:1"><h3>${from} → ${t.via} → ${to}</h3><p>${t.r1.op} → ${t.r2.op}</p></div><span class="change-1">1 change</span></div><div class="pills"><span class="pill">Change at ${t.via}</span><span class="pill">Zone ${t.r1.zones}</span></div></div>`;
+    });
+    html+='</div>';
+  }
+  if(!direct.length&&!transfers.length){ html='<div class="no-res">No bus connection found between these stops. Try via major hubs like Sol, Atocha, Méndez Álvaro, or Príncipe Pío.</div>'; }
+  showResults(html);
+}
+
+function searchByLine(){
+  const id=document.getElementById('line-num').value;
+  if(!id){showResults('<div class="no-res">Please select a line</div>');return;}
+  const r=ROUTES.find(x=>x.id===id); if(!r) return;
+  showResults('<div class="sec-title">Line '+r.num+' route</div><div class="results">'+renderRouteCard(r,[])+'</div>');
+}
+
+function searchByStop(){
+  const q=document.getElementById('stop-query').value.trim().toLowerCase();
+  if(!q){showResults('<div class="no-res">Enter a stop or area name</div>');return;}
+  const mSt=STATIONS.find(s=>s.name.toLowerCase().includes(q)||s.id.includes(q));
+  const mR=ROUTES.filter(r=>r.stops.some(s=>s.toLowerCase().includes(q)));
+  let html='';
+  if(mSt){ html+='<div class="sec-title">Station</div><div class="results">'+renderStCard(mSt)+'</div>'; setTimeout(()=>toggleDet(mSt.id),50); }
+  if(mR.length){
+    const boarding=mR.flatMap(r=>r.stops.filter(s=>s.toLowerCase().includes(q)));
+    html+='<div class="sec-title" style="margin-top:'+(mSt?'1rem':'0')+'">Buses serving "'+q+'" ('+mR.length+')</div><div class="results">';
+    mR.forEach(r=>{ html+=renderRouteCard(r,boarding); }); html+='</div>';
+  }
+  if(!mSt&&!mR.length) html='<div class="no-res">No results for "'+q+'"</div>';
+  showResults(html);
+}
+
+function searchByArea(){
+  const area=document.getElementById('area-sel').value;
+  if(!area){showResults('<div class="no-res">Select an area</div>');return;}
+  const matched=ROUTES.filter(r=>r.areas&&r.areas.includes(area));
+  if(!matched.length){showResults('<div class="no-res">No routes found for this area</div>');return;}
+  const label=document.getElementById('area-sel').options[document.getElementById('area-sel').selectedIndex].text;
+  let html='<div class="sec-title">All buses serving '+label+' ('+matched.length+')</div><div class="results">';
+  matched.forEach(r=>{ html+=renderRouteCard(r,[]); }); html+='</div>';
+  showResults(html);
+}
+
+function showResults(h){ document.getElementById('results-area').innerHTML=h; }
+
+buildHubs(); updateLineOptions(); populateRouteDropdowns();
+</script>
